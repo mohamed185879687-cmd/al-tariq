@@ -1,0 +1,35 @@
+[st_hero_p1] hero (the player)
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: young Egyptian man, early 20s, short dark hair, light stubble, grey hoodie, jeans, worn sneakers, street-smart cautious look. Pose 1: neutral relaxed standing pose, arms down at sides, facing the camera slightly three-quarter.
+
+[st_hero_p2] hero (the player)
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: young Egyptian man, early 20s, short dark hair, light stubble, grey hoodie, jeans, worn sneakers, street-smart cautious look. Pose 2: exactly the same character, same face, outfit and proportions as pose 1, but with an arm raised in a talking gesture: hand raised near chest, explaining. Mouth slightly open, as if speaking.
+
+[st_hosnein_p1] المعلم حسنين
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: broad-shouldered Egyptian neighborhood boss, 50s, thick grey moustache, black leather jacket over a dark galabeya, gold ring, prayer beads in hand, calm intimidating charisma. Pose 1: neutral relaxed standing pose, arms down at sides, facing the camera slightly three-quarter.
+
+[st_hosnein_p2] المعلم حسنين
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: broad-shouldered Egyptian neighborhood boss, 50s, thick grey moustache, black leather jacket over a dark galabeya, gold ring, prayer beads in hand, calm intimidating charisma. Pose 2: exactly the same character, same face, outfit and proportions as pose 1, but with an arm raised in a talking gesture: one hand raised palm-up, making a point. Mouth slightly open, as if speaking.
+
+[st_walid_p1] وليد
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: loyal Egyptian friend, 24, slim, bomber jacket, cap, friendly worried smile, restless posture. Pose 1: neutral relaxed standing pose, arms down at sides, facing the camera slightly three-quarter.
+
+[st_walid_p2] وليد
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: loyal Egyptian friend, 24, slim, bomber jacket, cap, friendly worried smile, restless posture. Pose 2: exactly the same character, same face, outfit and proportions as pose 1, but with an arm raised in a talking gesture: both hands open, pleading and animated. Mouth slightly open, as if speaking.
+
+[st_layla_p1] ليلى
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: young Egyptian woman, 22, university student, long dark hair under a light scarf, long cardigan, jeans, backpack on one shoulder, kind determined look. Pose 1: neutral relaxed standing pose, arms down at sides, facing the camera slightly three-quarter.
+
+[st_layla_p2] ليلى
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: young Egyptian woman, 22, university student, long dark hair under a light scarf, long cardigan, jeans, backpack on one shoulder, kind determined look. Pose 2: exactly the same character, same face, outfit and proportions as pose 1, but with an arm raised in a talking gesture: one hand raised, finger pointing up, explaining. Mouth slightly open, as if speaking.
+
+[st_zakaria_p1] زكريا
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: cheeky Egyptian joker, 26, sunglasses pushed up on his head, colorful shirt, smirk, relaxed lean. Pose 1: neutral relaxed standing pose, arms down at sides, facing the camera slightly three-quarter.
+
+[st_zakaria_p2] زكريا
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: cheeky Egyptian joker, 26, sunglasses pushed up on his head, colorful shirt, smirk, relaxed lean. Pose 2: exactly the same character, same face, outfit and proportions as pose 1, but with an arm raised in a talking gesture: arm swung wide, mid-joke, laughing. Mouth slightly open, as if speaking.
+
+[st_fathi_p1] الأستاذ فتحي
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: Egyptian office official, 45, glasses, neat shirt and tie, folder under arm, formal calm expression. Pose 1: neutral relaxed standing pose, arms down at sides, facing the camera slightly three-quarter.
+
+[st_fathi_p2] الأستاذ فتحي
+Full-body, tall vertical portrait (9:16), character standing and fully visible from head to shoes, plain flat light-gray background, no scenery, no text, no watermark. Style: stylized painterly 3D-animated cartoon, warm cinematic lighting, expressive face, clean silhouette. Character: Egyptian office official, 45, glasses, neat shirt and tie, folder under arm, formal calm expression. Pose 2: exactly the same character, same face, outfit and proportions as pose 1, but with an arm raised in a talking gesture: one hand raised with index finger up, formal warning gesture. Mouth slightly open, as if speaking.

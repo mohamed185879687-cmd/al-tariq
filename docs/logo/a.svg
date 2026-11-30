@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset=".5" stop-color="#7A3E5C"/><stop offset="1" stop-color="#1B1030"/></linearGradient>
+<linearGradient id="p" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E9B44C"/><stop offset="1" stop-color="#FFE3A3"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#g)"/>
+<circle cx="512" cy="330" r="150" fill="#FFE3A3" opacity=".9"/>
+<path d="M0 640 L180 560 L300 610 L440 520 L560 600 L700 500 L860 590 L1024 540 L1024 1024 L0 1024Z" fill="#1B1030" opacity=".8"/>
+<path d="M512 800 L512 720 C512 640 330 620 250 520" stroke="url(#p)" stroke-width="64" fill="none" stroke-linecap="round"/>
+<path d="M512 720 C512 640 700 620 790 500" stroke="url(#p)" stroke-width="64" fill="none" stroke-linecap="round"/>
+<text x="512" y="905" font-family="Noto Naskh Arabic, Noto Sans Arabic, sans-serif" font-size="150" font-weight="700" fill="#FFF4DA" text-anchor="middle">الطريق</text>
+</svg>

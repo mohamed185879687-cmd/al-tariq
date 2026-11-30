@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2026"/><stop offset="0.6" stop-color="#183a40"/><stop offset="1" stop-color="#0a181c"/></linearGradient>
+<linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3a3c"/><stop offset="1" stop-color="#0a1416"/></linearGradient>
+<linearGradient id="tube"><stop offset="0" stop-color="#dff0e8" stop-opacity="0.9"/><stop offset="1" stop-color="#dff0e8" stop-opacity="0.2"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#cfe8dd" stop-opacity="0.28"/><stop offset="1" stop-color="#cfe8dd" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="900" height="1600" fill="url(#wall)"/>
+<!-- ceiling beams -->
+<g fill="#0a1a1e"><rect x="0" y="120" width="900" height="26"/><rect x="0" y="200" width="900" height="14" opacity="0.8"/></g>
+<g stroke="#0a1a1e" stroke-width="10" opacity="0.7"><line x1="150" y1="146" x2="150" y2="300"/><line x1="450" y1="146" x2="450" y2="300"/><line x1="750" y1="146" x2="750" y2="300"/></g>
+<!-- tube lights -->
+<g><rect x="250" y="300" width="400" height="20" rx="10" fill="url(#tube)"/><ellipse cx="450" cy="360" rx="380" ry="140" fill="url(#glow)" opacity="0.6"/></g>
+<g><rect x="60" y="430" width="300" height="16" rx="8" fill="url(#tube)" opacity="0.8"/><rect x="540" y="430" width="300" height="16" rx="8" fill="url(#tube)" opacity="0.8"/></g>
+<!-- machines -->
+<g>
+<rect x="80" y="880" width="300" height="240" rx="10" fill="#26383c"/>
+<rect x="110" y="820" width="240" height="70" rx="8" fill="#324a4e"/>
+<rect x="150" y="760" width="160" height="70" rx="6" fill="#1c2c30"/>
+<circle cx="230" cy="1000" r="46" fill="#0e1e22" stroke="#4a6a6a" stroke-width="6"/>
+<rect x="380" y="940" width="30" height="180" fill="#1a2a2e"/>
+</g>
+<g>
+<rect x="520" y="920" width="320" height="200" rx="10" fill="#243438"/>
+<rect x="560" y="870" width="240" height="56" rx="8" fill="#324a4e"/>
+<rect x="600" y="1000" width="160" height="30" rx="6" fill="#0e1e22"/>
+<rect x="600" y="1050" width="160" height="30" rx="6" fill="#0e1e22"/>
+</g>
+<!-- conveyor -->
+<rect x="0" y="1140" width="900" height="40" rx="8" fill="#1b2a2e"/>
+<g fill="#3a4f52"><circle cx="80" cy="1160" r="14"/><circle cx="240" cy="1160" r="14"/><circle cx="400" cy="1160" r="14"/><circle cx="560" cy="1160" r="14"/><circle cx="720" cy="1160" r="14"/><circle cx="860" cy="1160" r="14"/></g>
+<!-- planks on conveyor -->
+<g fill="#8a5c34"><rect x="100" y="1100" width="140" height="26" rx="3"/><rect x="300" y="1100" width="140" height="26" rx="3"/><rect x="500" y="1100" width="140" height="26" rx="3"/></g>
+<!-- floor -->
+<rect y="1180" width="900" height="420" fill="url(#flr)"/>
+<g stroke="#3c4e50" stroke-width="3" opacity="0.35"><line x1="0" y1="1300" x2="900" y2="1300"/><line x1="0" y1="1440" x2="900" y2="1440"/></g>
+</svg>

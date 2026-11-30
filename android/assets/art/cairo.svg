@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101f3a"/><stop offset="0.35" stop-color="#3a3f5c"/><stop offset="0.6" stop-color="#8a5a58"/><stop offset="0.82" stop-color="#d98a52"/><stop offset="1" stop-color="#e8b573"/></linearGradient>
+<linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131f2c"/><stop offset="1" stop-color="#0a131a"/></linearGradient>
+<linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a38"/><stop offset="1" stop-color="#0d1720"/></linearGradient>
+<radialGradient id="haze"><stop offset="0" stop-color="#ffb066" stop-opacity="0.45"/><stop offset="1" stop-color="#ffb066" stop-opacity="0"/></radialGradient>
+<linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0c1114"/></linearGradient>
+</defs>
+<rect width="900" height="1600" fill="url(#sky)"/>
+<ellipse cx="450" cy="1050" rx="520" ry="260" fill="url(#haze)"/>
+<!-- minarets -->
+<g fill="#0d1a24">
+<rect x="120" y="420" width="46" height="640"/><path d="M120 420 L143 340 L166 420 Z"/><rect x="112" y="500" width="62" height="14"/>
+<rect x="720" y="380" width="52" height="680"/><path d="M720 380 L746 290 L772 380 Z"/><rect x="710" y="470" width="72" height="16"/><rect x="710" y="600" width="72" height="16"/>
+<rect x="430" y="520" width="38" height="540"/><path d="M430 520 L449 460 L468 520 Z"/>
+</g>
+<!-- domes -->
+<g fill="#122232"><path d="M190 780 q90 -110 180 0 Z"/><path d="M560 830 q80 -100 160 0 Z"/></g>
+<!-- buildings -->
+<g fill="url(#b1)"><rect x="0" y="640" width="150" height="600"/><rect x="260" y="700" width="180" height="540"/><rect x="470" y="660" width="160" height="580"/><rect x="640" y="720" width="120" height="520"/><rect x="790" y="680" width="110" height="560"/></g>
+<g fill="url(#b2)"><rect x="150" y="860" width="140" height="380"/><rect x="600" y="880" width="120" height="360"/><rect x="380" y="900" width="110" height="340"/></g>
+<!-- windows lit -->
+<g fill="#ffcf8a" opacity="0.75">
+<rect x="30" y="700" width="26" height="34"/><rect x="80" y="700" width="26" height="34"/><rect x="30" y="780" width="26" height="34"/><rect x="80" y="780" width="26" height="34"/>
+<rect x="290" y="760" width="24" height="30"/><rect x="340" y="760" width="24" height="30"/><rect x="290" y="830" width="24" height="30"/><rect x="390" y="830" width="24" height="30"/>
+<rect x="500" y="720" width="24" height="30"/><rect x="560" y="720" width="24" height="30"/><rect x="500" y="790" width="24" height="30"/>
+<rect x="660" y="780" width="24" height="30"/><rect x="700" y="780" width="24" height="30"/>
+</g>
+<!-- satellite dishes -->
+<g fill="#4a5a66" opacity="0.9"><ellipse cx="230" cy="880" rx="34" ry="16"/><ellipse cx="600" cy="900" rx="30" ry="14"/><ellipse cx="840" cy="860" rx="28" ry="13"/></g>
+<!-- neon signs -->
+<g opacity="0.9"><rect x="180" y="980" width="120" height="46" rx="6" fill="#3aa6a0" opacity="0.55"/><rect x="560" y="1010" width="140" height="46" rx="6" fill="#c0562f" opacity="0.55"/></g>
+<!-- street -->
+<rect y="1180" width="900" height="420" fill="url(#flr)"/>
+<g stroke="#3a4a52" stroke-width="3" opacity="0.5"><line x1="0" y1="1300" x2="900" y2="1300"/><line x1="0" y1="1420" x2="900" y2="1420"/></g>
+<!-- microbus -->
+<g><rect x="120" y="1230" width="380" height="150" rx="26" fill="#c9c3b2" opacity="0.9"/><rect x="150" y="1250" width="90" height="60" rx="8" fill="#22343c" opacity="0.8"/><rect x="250" y="1250" width="90" height="60" rx="8" fill="#22343c" opacity="0.8"/><rect x="350" y="1250" width="90" height="60" rx="8" fill="#22343c" opacity="0.8"/><circle cx="200" cy="1390" r="30" fill="#0a1216"/><circle cx="420" cy="1390" r="30" fill="#0a1216"/></g>
+<!-- figures silhouettes -->
+<g fill="#08141a"><ellipse cx="640" cy="1330" rx="26" ry="34"/><path d="M614 1370 q26 -16 52 0 l8 130 l-68 0 Z"/><ellipse cx="720" cy="1350" rx="22" ry="30"/><path d="M698 1386 q22 -14 44 0 l6 114 l-56 0 Z"/></g>
+</svg>

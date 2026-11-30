@@ -1,0 +1,172 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08171A">
+<title>الطريق</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="bgwrap">
+    <img id="bg1" alt=""><img id="bg2" alt="">
+    <div class="grain"></div>
+  </div>
+
+  <div id="hud" class="hide">
+    <div class="hud-row">
+      <div class="pill">المستوى <b id="hudLvl">1</b> <span id="hudTot" style="opacity:.6">/ 150</span></div>
+      <div class="pill money" id="hudMoney">0 ج</div>
+      <div class="pill" id="hudDay">يوم 0</div>
+      <button id="btnBank" aria-label="البنك">🏦</button>
+      <button id="btnMenu" aria-label="القائمة">☰</button>
+    </div>
+    <div class="bars">
+      <div class="bar" data-k="e"><span>طاقة</span><i><b id="barE" style="width:70%"></b></i></div>
+      <div class="bar" data-k="r"><span>سمعة</span><i><b id="barR" style="width:50%"></b></i></div>
+      <div class="bar" data-k="f"><span>عيلة</span><i><b id="barF" style="width:60%"></b></i></div>
+      <div class="bar" data-k="s"><span>مهارة</span><i><b id="barS" style="width:20%"></b></i></div>
+      <div class="bar" data-k="k"><span>ضمير</span><i><b id="barK" style="width:50%"></b></i></div>
+    </div>
+  </div>
+
+  <!-- splash -->
+  <section id="scr-splash" class="screen on">
+    <div class="brand">حكاية وحكمة</div>
+    <img src="logo.png" alt="" style="width:130px;height:130px;border-radius:28px;display:block;margin:0 auto 10px"><div class="bigtitle">الطريق</div>
+    <div class="subtitle">حكاية راجل من الصفر</div>
+    <div class="tagline">150 مستوى + 80… 6 حيوات… حياة واحدة… واختيارات مفيش منها رجوع</div>
+    <div class="splash-actions">
+      <button class="btn" id="btnStart">ابدأ الحكاية</button>
+      <button class="btn ghost" id="btnContinue" style="display:none">كمّل من حيث وقفت</button>
+      <button class="btn ghost small" id="btnJournal0">دفتر الرحلة</button>
+    </div>
+  </section>
+
+  <section id="scr-bg" class="screen">
+    <div class="card"><h2>مين انت؟</h2><p>اختار بداية حكايتك. كل بداية بتبني قصة مختلفة بشخصيات وقرارات مختلفة.</p></div>
+    <div id="bgList" class="bglist"></div>
+  </section>
+
+  <!-- name -->
+  <section id="scr-name" class="screen">
+    <div class="card">
+      <h2>اسمك إيه؟</h2>
+      <p>الحكاية حكايتك. اكتب اسمك وهننده عليك بيه من أول مشهد لآخر مستوى.</p>
+      <input type="text" id="inpName" maxlength="14" placeholder="طه" autocomplete="off">
+    </div>
+    <button class="btn" id="btnNameGo">يلا نبدأ</button>
+  </section>
+
+  <!-- scene -->
+  <section id="scr-scene" class="screen">
+    <div class="scene-head">
+      <div class="scene-kicker" id="sceneKicker">الفصل الأول</div>
+      <div class="scene-title" id="sceneTitle"></div>
+    </div>
+    <div id="portrait"><img id="pImg" alt=""><div id="pName"></div></div>
+    <div id="choices" class="choices" style="display:none"></div>
+    <div id="dlg" class="dlg">
+      <div class="dlg-top">
+        <img class="ava" id="avaImg" alt="">
+        <span class="who" id="whoName"></span>
+        <button class="spk" id="btnSpeak" aria-label="اسمع">🔊</button>
+      </div>
+      <p class="line" id="dlgText"></p>
+      <div class="dlg-foot">
+        <span class="hint" id="dlgHint">اضغط في أي مكان للتالي</span>
+        <span class="next-dot" id="nextDot">▾</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- result -->
+  <section id="scr-result" class="screen">
+    <div class="res-card">
+      <div class="res-kicker" id="resKicker">النتيجة</div>
+      <div class="res-text" id="resText"></div>
+      <div class="deltas" id="resDeltas"></div>
+      <div class="bankn" id="resBank" style="display:none"></div>
+      <div class="wisdom" id="resWisdom"></div>
+    </div>
+    <button class="btn" id="btnNext">كمّل</button>
+  </section>
+
+  <!-- chapter -->
+  <section id="scr-chapter" class="screen">
+    <div class="ch-num" id="chNum">الفصل الأول</div>
+    <div class="ch-title" id="chTitle"></div>
+    <div class="ch-line"></div>
+    <div class="ch-sub" id="chSub"></div>
+    <button class="btn" id="btnChGo" style="margin-top:22px;min-width:200px">افتح الفصل</button>
+  </section>
+
+  <!-- ending -->
+  <section id="scr-ending" class="screen">
+    <div class="end-sub">نهاية الطريق</div>
+    <div class="end-title" id="endTitle"></div>
+    <div class="end-body" id="endBody"></div>
+    <div class="end-stats" id="endStats"></div>
+    <button class="btn" id="btnEndJournal">افتح دفتر الرحلة</button>
+    <button class="btn ghost" id="btnEndAgain">ابدأ من الأول</button>
+  </section>
+
+  <!-- journal -->
+  <section id="scr-journal" class="screen">
+    <div class="scr-head"><h2>دفتر الرحلة</h2><button class="iconbtn" id="btnJClose">✕</button></div>
+    <div id="journalList"></div>
+  </section>
+
+  <!-- menu -->
+  <section id="scr-menu" class="screen">
+    <div class="scr-head"><h2>الإعدادات</h2><button class="iconbtn" id="btnMClose">✕</button></div>
+    <div class="mrow"><span>الصوت (كلام الشخصيات)</span><button class="tog on" id="togVoice"></button></div>
+    <div class="mrow" id="ttsHelp" style="display:none;flex-direction:column;align-items:stretch;gap:8px"><span style="font-size:13px;color:#E0A0A0">تليفونك مفيهوش صوت عربي. ثبّت «خدمات الكلام من Google» وحمّل العربي:</span><button class="btn ghost small" id="ttsHelpBtn">فتح إعدادات الصوت</button></div>
+    <div class="mrow"><span>الموسيقى</span><button class="tog on" id="togMusic"></button></div>
+    <div class="mrow"><span>الاهتزاز</span><button class="tog on" id="togVib"></button></div>
+    <div class="mrow" style="flex-direction:column;align-items:stretch;gap:8px">
+      <span style="font-size:13px;opacity:.8">لو عايز تبدأ الحكاية من أول وجديد:</span>
+      <button class="btn ghost small" id="btnReset">امسح التقدم وابدأ من الأول</button>
+    </div>
+    <div class="mrow" style="flex-direction:column;align-items:stretch;gap:4px">
+      <span style="font-size:13px;color:var(--gold2)">عن اللعبة</span>
+      <span style="font-size:12.5px;line-height:1.7;opacity:.85">الطريق — محاكاة واقعية في 150 مستوى و6 بدايات مختلفة (فيهم عالم البحر وعالم الزومبي، 40 مستوى لكل واحد). كل قرار ليه تمن واضح: فلوس وطاقة وسمعة وعيلة ومهارة وضمير. اختيارك بيغيّر الفلوس والسمعة والعيلة والمهارة، والنهاية بتتغير على حسب اللي زرعته.</span>
+      <span style="font-size:11.5px;opacity:.6;margin-top:6px">من حكاية وحكمة · نسخة 3.2 تجريبية</span>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="story.js"></script>
+<script src="story2.js"></script>
+<script src="story3.js"></script>
+<script src="story4w.js"></script>
+<script src="story4m.js"></script>
+<script src="story4s.js"></script>
+<script src="story4av.js"></script>
+<script src="story5.js"></script>
+<script src="story6s.js"></script>
+<script src="story6w.js"></script>
+<script src="story6wh.js"></script>
+<script src="story6m.js"></script>
+<script src="story6st.js"></script>
+<script src="story7a.js"></script><script src="story7b.js"></script><script src="story7c.js"></script><script src="story7d.js"></script><script src="story8st.js"></script><script src="story8st2.js"></script>
+<script src="story8st3.js"></script>
+<script src="story8st4.js"></script>
+<script src="story8wh1.js"></script>
+<script src="story8me1.js"></script>
+<script src="story8w1.js"></script>
+<script src="story8wh2.js"></script>
+<script src="story8me2.js"></script>
+<script src="story9a.js"></script>
+<script src="story9o1.js"></script>
+<script src="story9z1.js"></script>
+<script src="story9c.js"></script>
+<script src="crewimg.js"></script>
+<script src="voice/index.js"></script>
+<script src="bank.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

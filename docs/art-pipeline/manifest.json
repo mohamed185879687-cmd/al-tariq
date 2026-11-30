@@ -1,0 +1,442 @@
+[
+ {
+  "file": "assets/faces2/hero_wh.jpg",
+  "name": "بطل المخزن",
+  "bg": "warehouse",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "young Egyptian man, early 20s, work shirt with rolled sleeves, dusty hands, tired but determined, standing in a storage warehouse with crates, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/hero_mer.jpg",
+  "name": "بطل الفرشة",
+  "bg": "merchant",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "young Egyptian street vendor, early 20s, light galabeya vest, friendly sly smile, at a busy market stall with fruit and goods, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/hero_st.jpg",
+  "name": "بطل الشارع",
+  "bg": "street",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "young Egyptian man, early 20s, hoodie and jeans, street-smart cautious look, old Cairo alley at dusk, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/wh_mansour.jpg",
+  "name": "الحاج منصور",
+  "bg": "warehouse",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "elderly Egyptian warehouse owner, white mustache, tarboosh-free, grey galabeya, stern kind eyes, prayer beads, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/wh_adel.jpg",
+  "name": "عادل",
+  "bg": "warehouse",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "cheerful Egyptian warehouse worker friend, 25, stubble, cap, grin, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/wh_hoda.jpg",
+  "name": "هدى",
+  "bg": "warehouse",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "young Egyptian woman, 24, headscarf, calm intelligent look, holding a ledger, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/wh_shehata.jpg",
+  "name": "الحاج شحاتة",
+  "bg": "warehouse",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "heavy-set Egyptian rival merchant, 50s, gold watch, cunning smile, suit jacket over galabeya, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/wh_salah2.jpg",
+  "name": "أ. صلاح مفتش التموين",
+  "bg": "warehouse",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "Egyptian supply inspector, 40s, glasses, clipboard, grey shirt, strict expression, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/mer_anwar.jpg",
+  "name": "عم أنور",
+  "bg": "merchant",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "old Egyptian market veteran, 60s, white stubble, flat cap, wise warm smile, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/mer_sobhi.jpg",
+  "name": "صبحي",
+  "bg": "merchant",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "energetic Egyptian young vendor friend, 25, bright shirt, wide grin, shouting to customers, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/mer_salma.jpg",
+  "name": "سلمى",
+  "bg": "merchant",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "young Egyptian woman, 24, colorful headscarf, smart and warm, market background, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/mer_bayoumi.jpg",
+  "name": "بيومي",
+  "bg": "merchant",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "sly Egyptian rival vendor, 40s, moustache, raised eyebrow, striped shirt, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/mer_clerk.jpg",
+  "name": "موظف الحي",
+  "bg": "merchant",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "bored Egyptian district clerk, 40s, short sleeve shirt, stamp in hand, tired eyes, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/st_hosnein.jpg",
+  "name": "المعلم حسنين",
+  "bg": "street",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "intimidating but charismatic Egyptian neighborhood boss, 50s, thick moustache, leather jacket, cafe backdrop, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/st_walid.jpg",
+  "name": "وليد",
+  "bg": "street",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "loyal Egyptian friend, 24, bomber jacket, honest worried smile, cafe backdrop, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/st_layla.jpg",
+  "name": "ليلى",
+  "bg": "street",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "young Egyptian woman university student, 22, long hair under light scarf, kind determined, backpack, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/st_zakaria.jpg",
+  "name": "زكريا",
+  "bg": "street",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "joker Egyptian rival, 26, cheeky smirk, sunglasses on head, street background, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces2/st_fathi.jpg",
+  "name": "الأستاذ فتحي",
+  "bg": "street",
+  "size": [
+   512,
+   512
+  ],
+  "prompt": "Egyptian office official, 45, glasses, neat shirt and tie, calm formal expression, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/eggplant.jpg",
+  "name": "الحاج باذنجان",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic eggplant merchant in a galabeya, Egyptian grocer, dignified, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/carrot.jpg",
+  "name": "الأسطى جزرة",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic carrot mechanic with a wrench, cheerful, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/cabbage.jpg",
+  "name": "ست كرنبة",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic cabbage grandmother with scarf, wise, holding a scale, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/banana.jpg",
+  "name": "عم موز الشيال",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic banana porter, strong, carrying a sack, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/tomato.jpg",
+  "name": "الطماطمية",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic tomato saleswoman, sassy, loud, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/pineapple.jpg",
+  "name": "الحاج أناناس",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic pineapple elder, crown leaves, stern, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/apple.jpg",
+  "name": "عم تفاح",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic apple old man, friendly, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/peach.jpg",
+  "name": "ست خوخة",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic peach lady, elegant, sweet, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/dfruit.jpg",
+  "name": "أبو تنين",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic dragon fruit, spiky pink, mysterious, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/mango.jpg",
+  "name": "مانجو الصغير",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic small mango boy, excited, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/rommaan.jpg",
+  "name": "رومان",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic pomegranate, thoughtful, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/karza.jpg",
+  "name": "كرزة",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic cherry girl, playful, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/tuffaha.jpg",
+  "name": "تفاحة",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "an anthropomorphic apple girl, cheerful, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/faces/dragon.jpg",
+  "name": "التنين الأحمر",
+  "bg": "odd",
+  "size": [
+   400,
+   400
+  ],
+  "prompt": "a majestic red dragon, comic and grand, absurd grocery setting, stylized 3D-animated cartoon portrait, warm cinematic lighting, expressive face, Egyptian setting, soft painterly background, chest-up, centered, no text, no watermark, same style across all characters"
+ },
+ {
+  "file": "assets/art/workshop.png",
+  "name": "الورشة",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "Egyptian car and metal workshop interior, tools, warm light, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/cafe.png",
+  "name": "القهوة",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "Egyptian street cafe at night, shisha, tea glasses, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/market.png",
+  "name": "السوق",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "busy Egyptian market, vegetables and awnings, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/street.png",
+  "name": "الشارع",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "old Cairo alley at dusk, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/home.png",
+  "name": "البيت",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "modest Egyptian living room, evening, family warmth, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/office.png",
+  "name": "المكتب",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "government office, files and stamps, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/hospital.png",
+  "name": "المستشفى",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "hospital corridor, cold light, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/wedding.png",
+  "name": "الفرح",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "Egyptian street wedding, lights and drums, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/factory.png",
+  "name": "المصنع",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "small factory floor, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/newshop.png",
+  "name": "المحل الجديد",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "a small new shop opening day, balloons, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/rooftop.png",
+  "name": "السطح",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "Cairo rooftop at night, skyline, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ },
+ {
+  "file": "assets/art/cairo.png",
+  "name": "القاهرة",
+  "bg": "scene",
+  "size": [
+   960,
+   540
+  ],
+  "prompt": "Cairo skyline at sunset, Nile, stylized 3D-animated cartoon background, cinematic, painterly, no people, no text"
+ }
+]

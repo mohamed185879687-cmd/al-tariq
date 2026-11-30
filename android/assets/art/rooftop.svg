@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a4a"/><stop offset="0.32" stop-color="#5a4a6a"/><stop offset="0.55" stop-color="#c0705a"/><stop offset="0.75" stop-color="#e8a860"/><stop offset="1" stop-color="#f4c884"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff0c8" stop-opacity="0.95"/><stop offset="0.4" stop-color="#ffcf8a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a44"/><stop offset="1" stop-color="#241d1c"/></linearGradient>
+</defs>
+<rect width="900" height="1600" fill="url(#sky)"/>
+<circle cx="620" cy="900" r="300" fill="url(#sun)"/>
+<!-- skyline -->
+<g fill="#2a2434" opacity="0.85">
+<rect x="0" y="800" width="120" height="300"/><rect x="130" y="860" width="90" height="240"/><rect x="240" y="780" width="110" height="320"/><rect x="360" y="870" width="80" height="230"/><rect x="700" y="830" width="100" height="270"/><rect x="810" y="790" width="90" height="310"/>
+</g>
+<g fill="#1a1722"><rect x="450" y="900" width="70" height="200"/><rect x="530" y="940" width="60" height="160"/><rect x="600" y="880" width="80" height="220"/></g>
+<!-- minaret -->
+<g fill="#1a1722"><rect x="170" y="600" width="30" height="500"/><path d="M170 600 L185 540 L200 600 Z"/><rect x="164" y="660" width="42" height="10"/></g>
+<!-- roof floor -->
+<rect y="1100" width="900" height="500" fill="url(#roof)"/>
+<g stroke="#3a2f2c" stroke-width="3" opacity="0.5"><line x1="0" y1="1200" x2="900" y2="1200"/><line x1="0" y1="1330" x2="900" y2="1330"/><line x1="0" y1="1460" x2="900" y2="1460"/></g>
+<!-- parapet -->
+<rect y="1060" width="900" height="60" fill="#3a2f2c"/>
+<!-- water tanks -->
+<g fill="#2e2a30"><rect x="80" y="900" width="150" height="180" rx="10"/><rect x="110" y="860" width="90" height="40" rx="8"/><rect x="150" y="1080" width="16" height="40"/></g>
+<g fill="#2e2a30"><rect x="700" y="940" width="130" height="140" rx="10"/><rect x="725" y="900" width="80" height="40" rx="8"/></g>
+<!-- laundry lines -->
+<path d="M260 940 Q450 1000 640 940" stroke="#3a2f2c" stroke-width="3" fill="none"/>
+<g opacity="0.9"><path d="M320 962 q16 40 0 76 q-18 -8 -18 -38 q0 -24 18 -38 Z" fill="#c9bda6"/><path d="M400 972 q18 44 0 84 q-20 -10 -20 -42 q0 -26 20 -42 Z" fill="#b4736a"/><path d="M480 968 q16 40 0 76 q-18 -8 -18 -38 q0 -24 18 -38 Z" fill="#8fa8a2"/></g>
+<!-- potted plants -->
+<g><path d="M60 1290 l70 0 l-10 80 l-50 0 Z" fill="#7a4a3c"/><path d="M95 1290 q-40 -60 -10 -100 q20 40 10 100 Z" fill="#3f6b5a"/><path d="M95 1290 q40 -50 60 -70 q-10 50 -60 70 Z" fill="#4C9C7C"/></g>
+<g><path d="M790 1320 l80 0 l-12 90 l-56 0 Z" fill="#7a4a3c"/><path d="M830 1320 q-40 -60 -10 -100 q20 40 10 100 Z" fill="#3f6b5a"/></g>
+<!-- two chairs -->
+<g fill="#2a2422">
+<rect x="300" y="1380" width="130" height="20" rx="6"/><rect x="300" y="1290" width="20" height="110" rx="6"/><rect x="410" y="1290" width="20" height="110" rx="6"/><rect x="310" y="1400" width="16" height="90"/><rect x="404" y="1400" width="16" height="90"/>
+<rect x="500" y="1400" width="120" height="20" rx="6"/><rect x="500" y="1310" width="20" height="110" rx="6"/><rect x="600" y="1310" width="20" height="110" rx="6"/>
+</g>
+<!-- standing silhouette -->
+<g fill="#100e14"><ellipse cx="700" cy="1180" rx="26" ry="32"/><path d="M674 1216 q26 -14 52 0 l10 180 l-72 0 Z"/></g>
+</svg>

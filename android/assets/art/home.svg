@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2f31"/><stop offset="0.6" stop-color="#264546"/><stop offset="1" stop-color="#122426"/></linearGradient>
+<linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a3c"/><stop offset="1" stop-color="#4d2c24"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#ffcf8a" stop-opacity="0.65"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+<linearGradient id="curt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a3a"/><stop offset="0.5" stop-color="#c9a463"/><stop offset="1" stop-color="#8a6a3a"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d49a" stop-opacity="0.85"/><stop offset="1" stop-color="#c98a4a" stop-opacity="0.5"/></linearGradient>
+</defs>
+<rect width="900" height="1600" fill="url(#wall)"/>
+<!-- window -->
+<rect x="560" y="240" width="280" height="360" rx="8" fill="url(#win)"/>
+<g stroke="#0d2224" stroke-width="12"><rect x="560" y="240" width="280" height="360" rx="8" fill="none"/><line x1="700" y1="240" x2="700" y2="600"/><line x1="560" y1="420" x2="840" y2="420"/></g>
+<rect x="505" y="205" width="900" height="0" fill="none"/><path d="M508 215 L548 215 L544 645 L512 645 Z" fill="url(#curt)" opacity="0.85"/>
+<path d="M852 215 L892 215 L888 645 L856 645 Z" fill="url(#curt)" opacity="0.85"/><rect x="490" y="196" width="410" height="10" rx="5" fill="#5a3a22"/>
+<!-- picture frame -->
+<rect x="120" y="300" width="200" height="150" rx="6" fill="#0e2224" stroke="#8a6a45" stroke-width="8"/>
+<g opacity="0.7"><circle cx="220" cy="360" r="26" fill="#d9a441"/><path d="M150 420 q70 -60 140 0 Z" fill="#3f6b64"/></g>
+<!-- sofa -->
+<rect x="120" y="900" width="660" height="180" rx="24" fill="url(#sofa)"/>
+<rect x="150" y="820" width="600" height="110" rx="20" fill="#8a5544"/>
+<rect x="180" y="860" width="160" height="70" rx="12" fill="#a06a52" opacity="0.7"/>
+<rect x="380" y="860" width="160" height="70" rx="12" fill="#a06a52" opacity="0.7"/>
+<rect x="150" y="1080" width="30" height="90" fill="#3a2018"/><rect x="720" y="1080" width="30" height="90" fill="#3a2018"/>
+<!-- table with tea -->
+<rect x="330" y="1180" width="300" height="20" rx="6" fill="#6b4326"/>
+<rect x="350" y="1200" width="20" height="160" fill="#4a2f1b"/><rect x="590" y="1200" width="20" height="160" fill="#4a2f1b"/>
+<g fill="#e8d6ae" opacity="0.9"><rect x="390" y="1140" width="34" height="40" rx="4"/><rect x="450" y="1140" width="34" height="40" rx="4"/></g>
+<g fill="#8a5a30"><rect x="388" y="1176" width="38" height="6" rx="3"/><rect x="448" y="1176" width="38" height="6" rx="3"/></g>
+<path d="M500 1120 q10 -20 0 -40" stroke="#e8d6ae" stroke-width="4" fill="none" opacity="0.35"/>
+<!-- lamp -->
+<circle cx="760" cy="760" r="220" fill="url(#lamp)"/>
+<rect x="756" y="0" width="6" height="620" fill="#0a1e21"/><path d="M710 620 L810 620 L790 700 L730 700 Z" fill="#c9a463" opacity="0.9"/>
+<!-- rug -->
+<ellipse cx="450" cy="1420" rx="360" ry="90" fill="#8a3a2c" opacity="0.55"/>
+<ellipse cx="450" cy="1420" rx="280" ry="60" fill="#a86a3a" opacity="0.35"/>
+</svg>
