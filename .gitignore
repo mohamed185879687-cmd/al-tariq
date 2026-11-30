@@ -2,5 +2,4 @@ android/build/
 *.apk
 *.idsig
 *.jks
-android/assets/voice/*.mp3
 tools/voice/mp3/
