@@ -4,7 +4,7 @@ var V=window.V11;
 function P(s){var o={};s.split(' ').forEach(function(t){if(!t)return;o[t[0]]=parseInt(t.slice(1),10);});return o;}
 function mk(title,art,lines,chs){return {title:title,art:art,
  lines:lines.map(function(l){var i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)];}),
- choices:chs.map(function(c){var o={t:c[0],eff:P(c[1]),out:c[2]};if(c[3])o.wisdom=c[3];if(c[4])o.later=c[4];if(c[5])o.req=c[5];if(c[6])o.endKey=c[6];return o;})};}
+ choices:chs.map(function(c){var o={t:c[0],eff:P(c[1]),out:c[2]};if(c[3])o.wisdom=c[3];if(c[4])o.later=c[4];if(c[5])o.req=c[5];if(c[6])o.endKey=c[6];if(c[7])o.crew=c[7];if(c[8])o.tr=c[8];if(c[9])o.leave=c[9];return o;})};}
 function cl(o){return JSON.parse(JSON.stringify(o));}
 var CONS={workshop:[],warehouse:[],merchant:[],street:[]};
 V.CONS=CONS;
@@ -15,10 +15,20 @@ function isOdd(n){ return n>=8 && (n-8)%9===0 && (n-8)/9<V.ODD.length; }
 function seq(n){ var c=0; for(var i=8;i<=n;i+=9){ if(isOdd(i)) c++; } return isOdd(n)? n : n-c; }
 V.seq=seq;
 function sval(S,c){ if('mefrsk'.indexOf(c)>=0) return S[c]; return window.Bank? Bank.val(S,c):0; }
-function statOK(S,t){ var m=/^([mefrskldiw])([<>])(-?\d+)$/.exec(t); if(!m) return null; var v=sval(S,m[1]); return m[2]==='<'? v<parseInt(m[3],10) : v>parseInt(m[3],10); }
+function statOK(S,t){ var cm=/^([CNT]):(\w+)(?:([<>])(\d+))?$/.exec(t); if(cm){ var has=(S.crew||[]).indexOf(cm[2])>=0; if(cm[1]==='C') return has; if(cm[1]==='N') return !has; if(!has) return false; var tv=(S.trust&&S.trust[cm[2]]!==undefined)?S.trust[cm[2]]:50; return cm[3]==='<'? tv<parseInt(cm[4],10) : tv>parseInt(cm[4],10); }
+ var m=/^([mefrskldiw])([<>])(-?\d+)$/.exec(t); if(!m) return null; var v=sval(S,m[1]); return m[2]==='<'? v<parseInt(m[3],10) : v>parseInt(m[3],10); }
+/* v3.5: تماسك العيلة: أي مشهد بيفترض قريب (أم/أب/أخ/زوجة/ابن) ما يظهرش غير بعد ما القصة الأساسية تذكره */
+var KINRE={wife:/\{wife\}/,kid:/(^|[^\u0621-\u064A])[وبلف]?(ابني|ابنك|بنتي|ولادي|عيالي|ابنتي|الأولاد|ابن أخوك)(?![\u0621-\u064A])/,mom:/(^|[^\u0621-\u064A])[وبلف]?(أمك|أمي|امي|أمنا)(?![\u0621-\u064A])/,dad:/(^|[^\u0621-\u064A])[وبلف]?(أبوك|أبويا|ابويا|بابا)(?![\u0621-\u064A])/,bro:/(^|[^\u0621-\u064A])[وبلف]?(أخوك|أخويا|أخي|أختي|اختي|أخوها)(?![\u0621-\u064A])/};
+function txOf(l){ return (l.lines||[]).map(function(x){return x[1];}).join(' ')+' '+(l.choices||[]).map(function(c){return (c.t||'')+' '+(c.out||'');}).join(' '); }
+function kinsOf(l){ if(l._k) return l._k; var t=txOf(l), o=[]; for(var k in KINRE){ if(KINRE[k].test(t)) o.push(k); } l._k=o; return o; }
+var KFIRST={};
+function kfirst(bg){ if(KFIRST[bg]) return KFIRST[bg]; var f={}, arr=(bg==='workshop')?(window.STORY&&window.STORY.levels||[]):(V.ARC[bg]||[]); arr.forEach(function(l,i){ kinsOf(l).forEach(function(k){ if(f[k]===undefined) f[k]=i+1; }); }); KFIRST[bg]=f; return f; }
+function kinOK(l,n,bg){ if(bg==='ocean'||bg==='zombie') return true; var ks=kinsOf(l); if(!ks.length) return true; var f=kfirst(bg); for(var i=0;i<ks.length;i++){ if(f[ks[i]]===undefined || n<=f[ks[i]]) return false; } return true; }
+V.kinOK=kinOK;
 function eligible(S,n,sc){
  var i,t,L,fl=S.fl||{},mx=0;
  if(S.used[sc.title]) return false;
+ if(!kinOK(sc,n,S.bg||'workshop')) return false;
  for(i=0;i<sc.need.length;i++){ t=sc.need[i]; var so=statOK(S,t); if(so!==null){ if(!so) return false; continue; }
   if(fl[t]===undefined) return false; L=fl[t]+sc.gap[0]; if(L>mx) mx=L; }
  for(i=0;i<sc.not.length;i++){ t=sc.not[i]; var so2=statOK(S,t); if(so2!==null){ if(so2) return false; continue; } if(fl[t]!==undefined) return false; }
@@ -26,7 +36,7 @@ function eligible(S,n,sc){
 }
 function dueOf(S,sc){ var d=0,fl=S.fl||{}; sc.need.forEach(function(t){ if(fl[t]!==undefined && fl[t]+sc.gap[1]>d) d=fl[t]+sc.gap[1]; }); return d; }
 function scaleM(lv,sc){lv.choices.forEach(function(c){if(c.eff&&c.eff.m)c.eff.m=Math.round(c.eff.m*sc/10)*10;});}
-function hasFlagNeed(sc){ return sc.need.some(function(t){ return !/^[mefrskldiw][<>]/.test(t); }); }
+function hasFlagNeed(sc){ return sc.need.some(function(t){ return !/^[mefrskldiw][<>]/.test(t) && !/^[CNT]:/.test(t); }) || sc.need.some(function(t){ return /^T:/.test(t); }); }
 function pickCons(S,n,pre){
  var best=null,bd=0,bg=S.bg||'workshop';
  CONS[bg].forEach(function(sc){ if(!eligible(S,n,sc)) return; if(pre && !(hasFlagNeed(sc)||sc.pri>=2)) return; var d=dueOf(S,sc), over=(d>0&&n>d)?1:0;
@@ -41,9 +51,9 @@ V.getLevel=function(S,n){
  if(bg!=='workshop' && fp<V.ARC[bg].length){ l=cl(V.ARC[bg][fp]); l.n=n; l.fixed=true; return l; }
  b=pickCons(S,n,false);
  if(!b){
-  var pb=(V.BGEV&&V.BGEV[bg]||[]).filter(function(e){return !S.used[e.title];}), pg=V.EV.filter(function(e){return !S.used[e.title];});
+  var sv=(bg==='ocean'||bg==='zombie'); var pb=(V.BGEV&&V.BGEV[bg]||[]).filter(function(e){return !S.used[e.title] && kinOK(e,n,bg);}), pg=sv?[]:V.EV.filter(function(e){return !S.used[e.title] && kinOK(e,n,bg);});
   var rr0=((S.seed||1)*7+n*13)%10; var pool2=(pb.length&&(rr0<7||!pg.length||bg==='ocean'||bg==='zombie'))?pb:pg;
-  if(!pool2.length){ pool2=pb.length?pb:V.EV; }
+  if(!pool2.length){ pool2=pb.length?pb:(sv?(V.BGEV[bg]||[]):V.EV.filter(function(e){return kinOK(e,n,bg);})); if(!pool2.length) pool2=V.EV; }
   var r=(function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})((S.seed||1)*131+n*17);
   b=pool2[Math.floor(r()*pool2.length)];
  }
