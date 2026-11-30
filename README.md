@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="android/assets/art2/bg_ocean_1.jpg" alt="الطريق" width="100%">
+<img src="android/assets/art2/bg_ocean_1.jpg" alt="الطريق" width="380">
 
 # الطريق · Al-Tariq
 
