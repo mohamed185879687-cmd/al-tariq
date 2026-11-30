@@ -86,6 +86,27 @@ S['atk_lunge']=mix(groan(150,0.9,5,((800,1),(1500,.5),(2600,.3)),9,0.2)*0.9, at(
 S['atk_swarm']=mix(*[at(groan(80+rng.random()*80,1.6,i,vib=4+i),rng.random()*0.5)*0.5 for i in range(6)], *[at(thump(60,0.3,10)*0.7,0.3+i*0.33) for i in range(6)])
 S['atk_bite']=mix(bp(noise(0.5),600,3500)*expd(0.5,12)*0.9, at(thump(90,0.2,25),0.0), at(groan(180,0.8,7,((700,1),(1300,.5),(2400,.3))),0.15)*0.7)
 S['atk_horde']=mix(lp(noise(2.5),400)*env(int(SR*2.5),1.0,0.8)*0.6,*[at(groan(70+rng.random()*70,1.8,i+10),rng.random()*0.8)*0.4 for i in range(7)])
+
+# ---- red moon world ----
+def howl(f0=420,d=2.6,seed=0,pk=1.35):
+    n=int(SR*d); tt=t(d)
+    f=f0*(0.75+0.5*np.sin(np.pi*np.clip(tt/d,0,1)**0.8))*(1+0.012*np.sin(2*np.pi*5.5*tt+seed))
+    y=tone(f,d)*0.6+tone(2*f,d)*0.25+tone(3*f,d)*0.1+lp(noise(d),2500)*0.05
+    return y*env(n,0.35,0.8)
+S['rm_howl1']=howl(380,2.8,0)
+S['rm_howl2']=howl(470,2.3,1)
+S['rm_howl_far']=lp(mix(howl(350,3.0,2),at(howl(430,2.4,3)*0.7,0.9)),1100)*0.6
+S['rm_owl']=mix(*[at(lp(tone(420+20*k,0.35),900)*expd(0.35,7)*0.7,0.55*k) for k in range(2)], at(lp(tone(380,0.5),800)*expd(0.5,5),1.3))
+S['rm_wind']=bp(noise(3.2),200,1200)*(0.5+0.5*np.sin(2*np.pi*0.35*t(3.2)+1))*env(int(SR*3.2),0.9,1.0)
+S['rm_bell']=mix(*[tone(f,3.0)*expd(3.0,1.6)*a for f,a in ((196,1),(392,.5),(588,.3),(310,.3))])
+S['rm_steps']=mix(*[at(mix(lp(noise(0.1),400)*expd(0.1,30),thump(90,0.08,40)*0.5),0.34*k+(0.05 if k%2 else 0)) for k in range(9)])*0.9
+S['rm_whisper']=mix(*[at(bp(noise(0.5),1800+300*k,5000)*(0.5+0.5*np.sin(2*np.pi*(6+k)*t(0.5)))*env(int(SR*.5),.1,.2),0.45*k) for k in range(5)])*0.6
+S['rm_hum']=(tone(55,3.5)*0.6+tone(110.5,3.5)*0.4+tone(82,3.5)*0.3)*env(int(SR*3.5),1.0,1.2)*(0.7+0.3*np.sin(2*np.pi*0.6*t(3.5)))
+S['rm_heart']=mix(thump(50,0.35,12),at(thump(45,0.35,14)*0.8,0.3),at(thump(50,0.35,12),1.1),at(thump(45,0.35,14)*0.8,1.4))
+S['rm_growl']=lp(tone(48+10*np.sin(2*np.pi*22*t(1.5)),1.5,'saw')*0.7+noise(1.5)*0.4,900)*env(int(SR*1.5),0.15,0.5)
+S['rm_atk_lunge']=mix(S['rm_growl'][:int(SR*0.9)]*0.9,at(thump(70,0.3,10)*1.2,0.5),at(bp(noise(0.5),500,3500)*expd(0.5,10)*0.7,0.45))
+S['rm_atk_howl']=mix(howl(520,1.8,4)*0.9,at(S['rm_growl'][:int(SR*1.0)]*0.7,0.8),at(thump(60,0.3,10),1.4))
+S['rm_atk_whoosh']=mix(bp(noise(0.9),300,4000)*np.sin(np.pi*t(0.9)/0.9)**2*0.9,at(thump(55,0.4,9),0.5),at(tone(1400*np.exp(-t(0.3)*3),0.3)*expd(0.3,10)*0.3,0.45))
 # ---- choice sounds: 16 categories x 3 variants ----
 def var(i): return [0.85,1.0,1.2][i]
 C={}
@@ -107,6 +128,10 @@ cat('fire',lambda i,v: mix(lp(noise(0.9),1800*v)*(0.5+0.5*np.sin(2*np.pi*9*t(0.9
 cat('radio',lambda i,v: mix(bp(noise(0.7),800,3500)*0.3,at(tone(1200*v,0.1)*0.5,0.2),at(tone(900*v,0.1)*0.5,0.4)))
 cat('bad',lambda i,v: tone(110*v*(1-0.3*t(0.6)),0.6,'saw')*0.4*env(int(SR*.6),.02,.3)+tone(117*v,0.6,'saw')*0.3*env(int(SR*.6),.02,.3))
 cat('swim',lambda i,v: mix(bp(noise(0.8),300*v,1800)*(0.5+0.5*np.sin(2*np.pi*3*t(0.8)))*env(int(SR*.8),.1,.4), *[at(lp(tone(500*v+80*k,0.1),900)*expd(0.1,30)*0.5,0.15*k+0.1) for k in range(4)]))
+cat('spell',lambda i,v: mix(*[at(tone(f*v,1.4)*expd(1.4,3)*0.35,0.07*k) for k,f in enumerate((880,1320,1760,2640))],hp(noise(0.9),4000)*np.sin(np.pi*t(0.9)/0.9)*0.12))
+cat('howl',lambda i,v: howl(380*v,1.8,i)*0.9)
+cat('vamp',lambda i,v: mix(bp(noise(0.6),300*v,3500)*np.sin(np.pi*t(0.6)/0.6)**2*0.8,at(tone(300*v*np.exp(-t(0.4)*2),0.4)*expd(0.4,6)*0.4,0.25)))
+cat('toll',lambda i,v: tone(196*v,2.0)*expd(2.0,2)*0.7+tone(392*v,2.0)*expd(2.0,2.5)*0.3+tone(310*v,2.0)*expd(2.0,3)*0.2)
 if __name__=='__main__':
     os.makedirs(TMP,exist_ok=True)
     for k,v in {**S,**C}.items(): save(k,v)

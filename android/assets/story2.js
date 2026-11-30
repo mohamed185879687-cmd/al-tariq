@@ -371,7 +371,7 @@ function chaptersFor(bg){
   out.push({num:'الفصل التاسع',title:'الحكمة',sub:'آخر ثلاثين خطوة. مش مهم توصل بإيه، مهم تسيب إيه وراك.',art:'rooftop',cost:12000,span:[121,150]});
   return out;
  }
- var ch=BGS[bg].chapters, names=['الفصل الأول','الفصل التاني','الفصل التالت','الفصل الرابع','الفصل الخامس','الفصل السادس','الفصل السابع','الفصل الثامن'];
+ var ch=BGS[bg].chapters, names=['الفصل الأول','الفصل التاني','الفصل التالت','الفصل الرابع','الفصل الخامس','الفصل السادس','الفصل السابع','الفصل الثامن','الفصل التاسع'];
  var tot=BGS[bg].total||150,len=ch.length,sp=tot/len;for(i=0;i<len;i++)out.push({num:names[i],title:ch[i][0],sub:ch[i][1],art:ch[i][2],cost:ch[i][3],span:[Math.round(i*sp)+1,Math.round((i+1)*sp)]});
  return out;
 }

@@ -1,6 +1,7 @@
 /* ============ الطريق — الحكاية ============ */
 var STORY = {
 chars:{
+  seraphine:{name:'سيرافين',pitch:0.9,rate:0.9,vi:1},adrian:{name:'أدريان',pitch:0.85,rate:0.93,vi:0},rowan:{name:'روان',pitch:1.0,rate:1.05,vi:0},iris:{name:'إيريس',pitch:1.2,rate:1.05,vi:1},celeste:{name:'سيليست',pitch:1.05,rate:0.95,vi:1},elias:{name:'إلياس',pitch:0.72,rate:0.88,vi:0},
   narr:{pitch:0.9,rate:0.92,vi:0},
   me:{name:"طه", av:"ta7a", pitch:1.02, rate:1.0, vi:0},
   am:{name:"أمي", av:"am", pitch:1.26, rate:0.88, vi:1},

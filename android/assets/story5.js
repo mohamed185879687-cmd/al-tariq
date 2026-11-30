@@ -23,7 +23,7 @@ function txOf(l){ return (l.lines||[]).map(function(x){return x[1];}).join(' ')+
 function kinsOf(l){ if(l._k) return l._k; var t=txOf(l), o=[]; for(var k in KINRE){ if(KINRE[k].test(t)) o.push(k); } l._k=o; return o; }
 var KFIRST={};
 function kfirst(bg){ if(KFIRST[bg]) return KFIRST[bg]; var f={}, arr=(bg==='workshop')?(window.STORY&&window.STORY.levels||[]):(V.ARC[bg]||[]); arr.forEach(function(l,i){ kinsOf(l).forEach(function(k){ if(f[k]===undefined) f[k]=i+1; }); }); KFIRST[bg]=f; return f; }
-function kinOK(l,n,bg){ if(bg==='ocean'||bg==='zombie') return true; var ks=kinsOf(l); if(!ks.length) return true; var f=kfirst(bg); for(var i=0;i<ks.length;i++){ if(f[ks[i]]===undefined || n<=f[ks[i]]) return false; } return true; }
+function kinOK(l,n,bg){ if(bg==='ocean'||bg==='zombie'||bg==='redmoon') return true; var ks=kinsOf(l); if(!ks.length) return true; var f=kfirst(bg); for(var i=0;i<ks.length;i++){ if(f[ks[i]]===undefined || n<=f[ks[i]]) return false; } return true; }
 V.kinOK=kinOK;
 function eligible(S,n,sc){
  var i,t,L,fl=S.fl||{},mx=0;
@@ -51,7 +51,7 @@ V.getLevel=function(S,n){
  if(bg!=='workshop' && fp<V.ARC[bg].length){ l=cl(V.ARC[bg][fp]); l.n=n; l.fixed=true; return l; }
  b=pickCons(S,n,false);
  if(!b){
-  var sv=(bg==='ocean'||bg==='zombie'); var pb=(V.BGEV&&V.BGEV[bg]||[]).filter(function(e){return !S.used[e.title] && kinOK(e,n,bg);}), pg=sv?[]:V.EV.filter(function(e){return !S.used[e.title] && kinOK(e,n,bg);});
+  var sv=(bg==='ocean'||bg==='zombie'||bg==='redmoon'); var pb=(V.BGEV&&V.BGEV[bg]||[]).filter(function(e){return !S.used[e.title] && kinOK(e,n,bg);}), pg=sv?[]:V.EV.filter(function(e){return !S.used[e.title] && kinOK(e,n,bg);});
   var rr0=((S.seed||1)*7+n*13)%10; var pool2=(pb.length&&(rr0<7||!pg.length||bg==='ocean'||bg==='zombie'))?pb:pg;
   if(!pool2.length){ pool2=pb.length?pb:(sv?(V.BGEV[bg]||[]):V.EV.filter(function(e){return kinOK(e,n,bg);})); if(!pool2.length) pool2=V.EV; }
   var r=(function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})((S.seed||1)*131+n*17);
