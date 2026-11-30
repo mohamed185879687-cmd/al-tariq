@@ -26,6 +26,57 @@ var sfx={};
 function mkSfx(name,vol){ try{ var a=new Audio('sfx/'+name+'.mp3'); a.preload='auto'; a.volume=vol; sfx[name]=a; }catch(e){} }
 ['tap','choose','coin','level'].forEach(function(n){ mkSfx(n, n==='tap'?0.25:0.45); });
 function play(name){ var a=sfx[name]; if(!a) return; try{ a.currentTime=0; a.play().catch(function(){}); }catch(e){} }
+
+/* ---------- zombie-world sound design (synthesized, original) ---------- */
+var ZF=['gun','run','door','loot','melee','help','hide','eat','trade','rest','talk','build','fire','radio','bad','swim'];
+var ZRE=[['gun',/نار|رصاص|مسدس|بندقية|اضرب|سلاح|طلق|خرطوش|قنص/],['melee',/اضرب|ضرب|مضرب|عصاية|فأس|سكينة|اهاجم|هاجم|قاتل|اطعن|الكسر|اكسر/],['run',/اجري|جري|اهرب|هروب|اجرى|اسبق|اتسلل|اتحرك|اطلع|انزل/],['door',/باب|اقفل|افتح|اقفّل|ادخل|ادخّل|مدخل|شباك|سور|بوابة/],['loot',/دور|فتّش|فتش|لمّ|الم |ألم|اجمع|اخد|آخد|نهب|اسرق|سرق|اشيل|حاجات|علب|معلبات/],['help',/ساعد|انقذ|اسعف|اداوي|داوي|عالج|اطمن|اشيله|اسند|اخد معايا|وفّر/],['hide',/استخبى|اخبي|اتخبى|اختبي|استنى|اسكت|هدوء|مستخبي|ساكت|اراقب|راقب|افضل مكاني|اتسحب/],['eat',/اكل|آكل|ناكل|اشرب|شرب|مية|ميه|عيش|طبخ|اطبخ|جوع|جوعان/],['trade',/بيع|ابيع|اشتري|اشتر|اتفاق|قايض|ادفع|فلوس|موارد|مقابل|سعر|اشتري/],['rest',/نام|انام|ارتاح|راحة|ريح|استريح|نوم|اقعد|نرتاح/],['talk',/اقول|اكلم|اتكلم|اسأل|اساله|اقنع|اصارح|اعترف|احكي|اسمع|ارد|اكذب|اهدد|اتفاهم/],['build',/ابني|بنا|اصلح|اظبط|رقّع|سلّح|اجهز|احصّن|حصّن|سيّج|اسوّر|اركّب|اركب/],['fire',/نار|حرق|احرق|دخان|ولّع|اولع|مشعل|نور|ضوء/],['radio',/راديو|اشارة|ارسال|اتصل|جهاز|لاسلكي|اعلن|اطلق/],['swim',/اسبح|سباحة|ماء|قارب|مجداف|شراع|اغطس|صيد|اصطاد/]];
+function zh(str){ var h=0; for(var i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))|0; return Math.abs(h); }
+function zfxOn(){ return S&&(S.bg==='zombie'||S.bg==='ocean')&&S.zfx!==false; }
+function zplay(name,vol,rate){ if(!zfxOn()) return; try{ var a=new Audio('sfx/z_'+name+'.mp3'); a.volume=Math.min(1,vol); if(rate){ a.playbackRate=rate; try{ a.preservesPitch=false; a.webkitPreservesPitch=false; a.mozPreservesPitch=false; }catch(e){} } var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+function zChoiceSound(c){ if(!zfxOn()) return; var t=(c&&c.t)||''; var cat=null; if(c&&c.eff&&c.eff.e<=-14&&/اضرب|هاجم|قاتل|ضرب/.test(t)) cat='melee'; if(!cat){ for(var i=0;i<ZRE.length;i++){ if(ZRE[i][1].test(t)){ cat=ZRE[i][0]; break; } } } var h=zh(t); if(!cat){ var e=(c&&c.eff)||{}; cat=(e.m&&e.m<0)?'trade':(e.e>0?'rest':(e.r<0?'bad':ZF[h%ZF.length])); }
+  var v=(h>>4)%3; var rate=0.92+((h>>8)%9)*0.025; zplay('c_'+cat+v,0.7,rate);
+  if(cat==='gun') setTimeout(function(){ zplay('gun_far'+(1+h%2),0.25); },700);
+  if(c&&c.eff&&c.eff.e<=-12&&cat!=='gun'&&cat!=='melee') setTimeout(function(){ zplay('atk_bite',0.55); },350); }
+var ZAMB=['groan1','groan2','groan3','groan1','groan2','moan_far','moan_far','wail','growl','snarl','scratch','gun_far1','gun_far2','gun_far1','burst','shotgun','boom_far','glass','door_bang','wind','heli','siren','radio','heart'];
+var ZATKO=/موجة|موج|عاصفة|عاصفه|غرق|قراصنة|قرصان|صرخ|ضرب|اصطدم|تصادم|كسر|اتكسر|ريح|رعد|برق|نار|رصاص|هجوم|هاجم|حوت|قرش/;
+var ZATK=/زومبي|هجوم|هاجم|تهجم|تهاجم|جري|مطارد|عضّ|عض|صرخ|صراخ|نار|رصاص|اقتحم|اقتحام|حشد|جماعة|قطيع|انفجار|اتكسر|كسر|خبط|ضرب/;
+var ZAMBO=['wave','wave','wave2','gull','gull','creak','creak','rope','splash','bell','whale','wind','thunder','heart','radio','gun_far1'];
+var zTimer=null,zLast='';
+function zAmbient(){ clearTimeout(zTimer); zTimer=null; if(!zfxOn()) return; zTimer=setTimeout(function(){ if(zfxOn()&&!document.hidden&&current!=='scr-start'){ var n,k=0; do{ var L=(S.bg==='ocean')?ZAMBO:ZAMB; n=L[Math.floor(Math.random()*L.length)]; k++; }while(n===zLast&&k<5); zLast=n; zplay(n,/gun|burst|shotgun|boom|siren|heli|thunder/.test(n)?0.32:0.4,0.94+Math.random()*0.12); } zAmbient(); }, 6000+Math.random()*13000); }
+function zSceneSound(lv){ if(!zfxOn()) return; zAmbient(); var txt=(lv.title||'')+' '+(lv.lines||[]).map(function(l){return l[1];}).join(' '); if((S.bg==='ocean'?ZATKO:ZATK).test(txt)){ var h=zh(lv.title||''); var a=(S.bg==='ocean')?['atk_storm','atk_crash','atk_pirate'][h%3]:['atk_lunge','atk_swarm','atk_horde','atk_bite'][h%4]; setTimeout(function(){ zplay(a,0.6); },500); if(/نار|رصاص|مسدس|بندقية/.test(txt)) setTimeout(function(){ zplay('burst',0.4); },1500); } }
+
+/* ---------- survivor missions ---------- */
+var MIS={
+ zombie:[['m1','لمّ 300 موارد',function(){return S.m>=300;},{m:40},'+40 موارد'],['m2','لاقي ناجي واحد وضمّه',function(){return (S.crew||[]).length>=1;},{e:10},'+10 طاقة'],['m3','اوصل للمستوى 10',function(){return S.lvl>=10;},{m:60},'+60 موارد'],['m4','كوّن فريق من 3 ناجين',function(){return (S.crew||[]).length>=3;},{s:3},'+3 مهارة'],['m5','صدّ غارة على مخزنك',function(){return (S.raidWon||0)>=1;},{m:60,r:2},'+60 موارد و+2 سمعة'],['m6','وسّع المخزن مرة',function(){return (S.exp||0)>=1;},{k:3},'+3 ضمير'],['m7','اوصل للمستوى 25',function(){return S.lvl>=25;},{m:90},'+90 موارد'],['m8','فضل عايش لحد المستوى 40',function(){return S.lvl>=40;},{},'نهاية الرحلة']],
+ ocean:[['m1','لمّ 300 موارد',function(){return S.m>=300;},{m:40},'+40 موارد'],['m2','لاقي ناجي واحد وضمّه للمركب',function(){return (S.crew||[]).length>=1;},{e:10},'+10 طاقة'],['m3','اوصل للمستوى 10',function(){return S.lvl>=10;},{m:60},'+60 موارد'],['m4','كوّن طاقم من 3 ناجين',function(){return (S.crew||[]).length>=3;},{s:3},'+3 مهارة'],['m5','صدّ هجوم على مخزن المركب',function(){return (S.raidWon||0)>=1;},{m:60,r:2},'+60 موارد و+2 سمعة'],['m6','وسّع المخزن مرة',function(){return (S.exp||0)>=1;},{k:3},'+3 ضمير'],['m7','اوصل للمستوى 25',function(){return S.lvl>=25;},{m:90},'+90 موارد'],['m8','فضل عايش لحد المستوى 40',function(){return S.lvl>=40;},{},'نهاية الرحلة']]
+};
+function misCheck(notes){ if(!surv()) return; var L=MIS[S.bg]; if(!L) return; S.mdone=S.mdone||{}; L.forEach(function(m){ if(!S.mdone[m[0]] && m[2]()){ S.mdone[m[0]]=S.lvl; for(var k in m[3]) S[k]=S[k]+m[3][k]; notes.push({k:'x',v:0,label:'🎯 مهمة اتحققت: '+m[1]+' ('+m[4]+')'}); (S.ev=S.ev||[]).push({l:S.lvl,t:'🎯 '+m[1]}); zplay('c_help1',0.6); } }); }
+function misOpen(){
+  var p=document.getElementById('misPanel'); if(!p){ p=document.createElement('div'); p.id='misPanel'; p.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:14px'; document.body.appendChild(p); }
+  var L=MIS[S.bg]||[]; S.mdone=S.mdone||{}; var done=0; L.forEach(function(m){ if(S.mdone[m[0]]) done++; });
+  var h='<div style="background:#12302f;border:1px solid #c9a24a;border-radius:16px;padding:14px;max-width:430px;width:100%;max-height:88vh;overflow:auto;direction:rtl;color:#f3e9cf"><h3 style="margin:0 0 4px">🎯 مهام الناجي الوحيد</h3><div style="font-size:12.5px;opacity:.8;margin-bottom:8px">إنت ناجي وحيد. كل مهمة بتتحقق تلقائي وتدّيك مكافأة. اتحققت '+done+' من '+L.length+'.</div>';
+  L.forEach(function(m){ var d=S.mdone[m[0]]; h+='<div style="padding:8px;margin:5px 0;border-radius:10px;background:'+(d?'rgba(201,162,74,.22)':'rgba(255,255,255,.07)')+'"><b>'+(d?'✅ ':'⬜ ')+m[1]+'</b><div style="font-size:12px;opacity:.8">'+(d?'اتحققت في مستوى '+d+' · ':'')+'المكافأة: '+m[4]+'</div></div>'; });
+  h+='<div style="font-size:12px;opacity:.7;margin-top:6px">المؤن = المخزون (موارد). لو وصل صفر الرحلة بتخلص.</div><button class="btn" id="misX" style="margin-top:10px">تمام</button></div>'; p.innerHTML=h; p.style.display='flex'; document.getElementById('misX').onclick=function(){p.style.display='none';};
+}
+/* ---------- opening cinematic ---------- */
+var INTRO=window.V11INTRO||{};
+function introRun(cb){
+  var sl=INTRO[S.bg]; if(!sl||!sl.length||(S.introSeen&&S.introSeen[S.bg]===2)){ cb(); return; }
+  var p=document.getElementById('introPanel'); if(!p){ p=document.createElement('div'); p.id='introPanel'; document.body.appendChild(p); }
+  p.style.cssText='position:fixed;inset:0;z-index:150;background:#000;display:block;overflow:hidden;direction:rtl';
+  var i=-1, timer=null, done=false;
+  function end(){ if(done) return; done=true; clearTimeout(timer); stopVoice(); p.style.display='none'; p.innerHTML=''; cb(); }
+  function step(){ clearTimeout(timer); i++; if(i>=sl.length){ return end(); } var d=sl[i];
+    var kb=(i%2)?'kbB':'kbA';
+    p.innerHTML='<div class="kbimg '+kb+'" style="background-image:url(\''+d[0]+'\')"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 45%,rgba(0,0,0,.88) 100%)"></div><div style="position:absolute;top:0;left:0;right:0;height:9%;background:#000"></div><div style="position:absolute;bottom:0;left:0;right:0;height:5%;background:#000"></div><div class="introTxt">'+d[1]+'</div><div style="position:absolute;top:12%;right:14px;font-size:12px;opacity:.7;color:#f3e9cf;direction:ltr">'+(i+1)+' / '+sl.length+'</div><button class="introSkip" id="introSkip">تخطي ⏭</button>';
+    document.getElementById('introSkip').onclick=function(ev){ ev.stopPropagation(); end(); };
+    if(d[2]) zplay(d[2],0.75); if(d[3]) setTimeout(function(){ zplay(d[3],0.55); },1600);
+    playText(d[1]);
+    timer=setTimeout(step, Math.max(4200, d[1].length*85)+900);
+  }
+  p.onclick=function(){ step(); };
+  S.introSeen=S.introSeen||{}; S.introSeen[S.bg]=1; step();
+}
 var musicEl=null, musicOn=false;
 function musicStart(){ if(!S.music) return; try{ if(!musicEl){ musicEl=new Audio('sfx/ambient.mp3'); musicEl.loop=true; musicEl.volume=0.22; } musicEl.play().then(function(){musicOn=true}).catch(function(){}); }catch(e){} }
 function musicStop(){ try{ if(musicEl){ musicEl.pause(); musicOn=false; } }catch(e){} }
@@ -137,7 +188,7 @@ var pendingBG='workshop';
 function newGame(name){
   var b=V.BGS[pendingBG], st=b.start;
   S={name:name||'طه',bg:pendingBG,seed:1+Math.floor(Math.random()*99999),q:[],lvl:1,m:st.m,e:st.e,r:st.r,f:st.f,s:st.s,k:st.k,log:[],fl:{},used:{},plan:{},failed:{},day:0,fp:0,preRun:0,voice:S.voice,music:S.music,vib:S.vib,started:true}; CHAPS=null; if(window.Bank&&!surv()) Bank.init(S); if(surv()) S.crew=[];
-  save(); musicStart(); startLevel(1,true);
+  save(); musicStart(); if(surv()) introRun(function(){ startLevel(1,true); }); else startLevel(1,true);
 }
 
 function startLevel(n,forceChapter){
@@ -161,7 +212,7 @@ function startLevel(n,forceChapter){
 
 function openScene(lv,ch){
   cur=lv; lineI=0; hud(true);
-  setBG(lv.art||ch.art);
+  setBG(lv.art||ch.art); zSceneSound(lv);
   $('sceneKicker').textContent=ch.num+' · المستوى '+lv.n;
   $('sceneTitle').textContent=nameFix(lv.title);
   $('choices').style.display='none';
@@ -269,13 +320,14 @@ function crewStep(c){
     var L=crewList(); if(L.length){ var h2=L[(S.lvl*7+S.seed)%L.length]; if(h2.say&&h2.say.length){ notes.push({k:'x',v:0,label:h2.icon+' '+h2.name+': «'+h2.say[(S.lvl+S.seed)%h2.say.length]+'»'}); } } }
   if(!cur.crisis){ var ex=S.exp||0; if(ex){ S.m+=12*ex; S.e=Math.min(100,S.e+ex); notes.push({k:'x',v:0,label:'🏗️ التوسعة بتجيب +'+(12*ex)+' موارد'}); }
     if(S.lvl>=6 && S.lvl%5===1){ var df=crewList().length*9+(S.gear||[]).length*6+(crewList().some(function(h){return h.id==='wagdy'||h.id==='officer';})?10:0); var rp=18+S.lvl*1.4+ex*14; var rn=S.bg==='ocean'?'قراصنة المياه الضحلة':'جماعة المخازن';
-      if(df>=rp){ S.m+=25; notes.push({k:'x',v:0,label:'🛡️ '+rn+' جم يسرقوا وصدّيتوهم. غنيمة +25 موارد'}); (S.ev=S.ev||[]).push({l:S.lvl,t:'🛡️ صدّيتوا '+rn}); }
-      else { var ls=Math.min(S.m,Math.round(S.m*0.22)+10); S.m=Math.max(0,S.m-ls); notes.push({k:'x',v:0,label:'🏴 '+rn+' سرقوا من مخزنك: -'+ls+' موارد (الدفاع '+df+' والخطر '+Math.round(rp)+')'}); (S.ev=S.ev||[]).push({l:S.lvl,t:'🏴 '+rn+' سرقوك'}); } } }
+      if(df>=rp){ S.m+=25; S.raidWon=(S.raidWon||0)+1; if(S.bg==='zombie'){ zplay('atk_horde',0.6); setTimeout(function(){ zplay('burst',0.45); },900); } else { zplay('atk_pirate',0.6); } notes.push({k:'x',v:0,label:'🛡️ '+rn+' جم يسرقوا وصدّيتوهم. غنيمة +25 موارد'}); (S.ev=S.ev||[]).push({l:S.lvl,t:'🛡️ صدّيتوا '+rn}); }
+      else { if(S.bg==='zombie'){ zplay('atk_swarm',0.6); setTimeout(function(){ zplay('glass',0.4); },800); } else { zplay('atk_crash',0.6); setTimeout(function(){ zplay('splash',0.4); },700); } var ls=Math.min(S.m,Math.round(S.m*0.22)+10); S.m=Math.max(0,S.m-ls); notes.push({k:'x',v:0,label:'🏴 '+rn+' سرقوا من مخزنك: -'+ls+' موارد (الدفاع '+df+' والخطر '+Math.round(rp)+')'}); (S.ev=S.ev||[]).push({l:S.lvl,t:'🏴 '+rn+' سرقوك'}); } } }
+  misCheck(notes);
   S.e=clamp(S.e,0,100); S.r=clamp(S.r,0,100); S.f=clamp(S.f,0,100); S.s=clamp(S.s,0,100); S.k=clamp(S.k,0,100);
   S.crewNotes=notes; return notes;
 }
 function pick(c){
-  play('choose'); vib(18);
+  play('choose'); vib(18); zChoiceSound(c);
   var before={};
   var eff=mktAdj(c.eff||{}); c._eff=eff;
   for(var k in eff){ S[k]=S[k]+eff[k]; }
@@ -428,7 +480,8 @@ function boot(){
   }
   $('togVoice').classList.toggle('on',!!S.voice);
   $('togMusic').classList.toggle('on',!!S.music);
-  $('togVib').classList.toggle('on',!!S.vib); if($('togFast')) $('togFast').classList.toggle('on',!!S.fast);
+  $('togVib').classList.toggle('on',!!S.vib); if($('togFast')) $('togFast').classList.toggle('on',!!S.fast); if($('togZfx')){ $('togZfx').classList.toggle('on',S.zfx!==false); $('togZfx').parentNode.style.display=surv()?'':'none'; }
+  if($('misRow')) $('misRow').style.display=surv()?'':'none';
   setBG('street');
 }
 
@@ -479,7 +532,9 @@ $('btnEndAgain').onclick=function(){ askConfirm('نمسح التقدم ونبد�
 $('togVoice').onclick=function(){ S.voice=!S.voice; this.classList.toggle('on',S.voice); save(); if(!S.voice) stopSpeak(); };
 $('togMusic').onclick=function(){ S.music=!S.music; this.classList.toggle('on',S.music); save(); if(S.music) musicStart(); else musicStop(); };
 var th=$('ttsHelpBtn'); if(th) th.onclick=function(){ try{ if(window.Android&&Android.openTtsSettings) Android.openTtsSettings(); }catch(e){} };
+if($('togZfx')) $('togZfx').onclick=function(){ S.zfx=(S.zfx===false); this.classList.toggle('on',S.zfx!==false); save(); if(S.zfx!==false) zAmbient(); else clearTimeout(zTimer); };
 $('togFast').onclick=function(){ S.fast=!S.fast; this.classList.toggle('on',S.fast); save(); };
+if($('btnMis')) $('btnMis').onclick=function(){ play('tap'); misOpen(); };
 $('btnMap').onclick=function(){ play('tap'); mapOpen(); };
 $('togVib').onclick=function(){ S.vib=!S.vib; this.classList.toggle('on',S.vib); save(); };
 $('btnReset').onclick=function(){ askConfirm('هتمسح كل التقدم. متأكد؟', function(){ try{localStorage.removeItem(SAVE_KEY)}catch(e){} location.reload(); }); };

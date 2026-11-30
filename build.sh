@@ -10,7 +10,7 @@ cd $P
 rm -rf build && mkdir -p build/gen build/classes build/dex
 $BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/base.apk -I $AJ --manifest AndroidManifest.xml -A assets --java build/gen \
-  --min-sdk-version 21 --target-sdk-version 34 --version-code 14 --version-name 3.5b build/res.zip
+  --min-sdk-version 21 --target-sdk-version 34 --version-code 15 --version-name 3.6b build/res.zip
 javac -nowarn --release 11 -classpath $AJ -d build/classes $(find src build/gen -name '*.java')
 $BT/d8 --release --min-api 21 --lib $AJ --output build/dex $(find build/classes -name '*.class')
 python3 - <<'PY'

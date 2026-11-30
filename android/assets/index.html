@@ -6,6 +6,15 @@
 <meta name="theme-color" content="#08171A">
 <title>طريق النجاة</title>
 <link rel="stylesheet" href="style.css">
+<style>
+.kbimg{position:absolute;inset:-6%;background-size:cover;background-position:center;animation-duration:9s;animation-fill-mode:forwards;animation-timing-function:ease-out}
+.kbA{animation-name:kbA}.kbB{animation-name:kbB}
+@keyframes kbA{from{transform:scale(1.0) translate(0,0);opacity:0}8%{opacity:1}to{transform:scale(1.18) translate(-2%,-1%)}}
+@keyframes kbB{from{transform:scale(1.18) translate(2%,1%);opacity:0}8%{opacity:1}to{transform:scale(1.0) translate(0,0)}}
+.introTxt{position:absolute;left:18px;right:18px;bottom:11%;font-size:20px;line-height:1.7;color:#fff;text-align:center;text-shadow:0 2px 10px #000;animation:fadeUp 1.2s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.introSkip{position:absolute;bottom:6%;left:14px;background:rgba(0,0,0,.5);color:#f3e9cf;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 14px;font-size:13px}
+</style>
 </head>
 <body>
 <div id="app">
@@ -125,9 +134,11 @@
     <div class="mrow"><span>الصوت (كلام الشخصيات)</span><button class="tog on" id="togVoice"></button></div>
     <div class="mrow" id="ttsHelp" style="display:none;flex-direction:column;align-items:stretch;gap:8px"><span style="font-size:13px;color:#E0A0A0">تليفونك مفيهوش صوت عربي. ثبّت «خدمات الكلام من Google» وحمّل العربي:</span><button class="btn ghost small" id="ttsHelpBtn">فتح إعدادات الصوت</button></div>
     <div class="mrow"><span>الموسيقى</span><button class="tog on" id="togMusic"></button></div>
+    <div class="mrow"><span>أصوات عالم الزومبي</span><button class="tog on" id="togZfx"></button></div>
     <div class="mrow"><span>الاهتزاز</span><button class="tog on" id="togVib"></button></div>
     <div class="mrow"><span>حوار سريع (الصوت أسرع)</span><button class="tog" id="togFast"></button></div>
     <div class="mrow"><span>🗺️ خريطة الرحلة وقراراتك</span><button class="btn ghost small" id="btnMap">افتح</button></div>
+    <div class="mrow" id="misRow"><span>🎯 مهام الناجي الوحيد</span><button class="btn ghost small" id="btnMis">افتح</button></div>
     <div class="mrow" style="flex-direction:column;align-items:stretch;gap:8px">
       <span style="font-size:13px;opacity:.8">لو عايز تبدأ الحكاية من أول وجديد:</span>
       <button class="btn ghost small" id="btnReset">امسح التقدم وابدأ من الأول</button>
@@ -135,7 +146,7 @@
     <div class="mrow" style="flex-direction:column;align-items:stretch;gap:4px">
       <span style="font-size:13px;color:var(--gold2)">عن اللعبة</span>
       <span style="font-size:12.5px;line-height:1.7;opacity:.85">طريق النجاة — محاكاة واقعية في 150 مستوى و6 بدايات مختلفة (فيهم عالم البحر وعالم الزومبي، 40 مستوى لكل واحد). كل قرار ليه تمن واضح: فلوس وطاقة وسمعة وعيلة ومهارة وضمير. اختيارك بيغيّر الفلوس والسمعة والعيلة والمهارة، والنهاية بتتغير على حسب اللي زرعته.</span>
-      <span style="font-size:11.5px;opacity:.6;margin-top:6px">من حكاية وحكمة · نسخة 3.5 تجريبية</span>
+      <span style="font-size:11.5px;opacity:.6;margin-top:6px">من حكاية وحكمة · نسخة 3.6 تجريبية</span>
     </div>
   </section>
 
@@ -168,6 +179,7 @@
 <script src="story9c.js"></script>
 <script src="crewimg.js"></script>
 <script src="story9d.js"></script>
+<script src="intro.js"></script>
 <script src="voice/index.js"></script>
 <script src="bank.js"></script>
 <script src="app.js"></script>

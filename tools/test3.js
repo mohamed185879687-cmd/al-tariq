@@ -4,7 +4,7 @@ function $(i){return document.getElementById(i)}
 function run(bgIdx,policy){
   try{localStorage.clear()}catch(e){}
   $('btnStart').click();
-  var opts=document.querySelectorAll('.bgopt'); opts[bgIdx].click(); $('inpName').value='كيرا'; $('btnNameGo').click();
+  var opts=document.querySelectorAll('.bgopt'); opts[bgIdx].click(); $('inpName').value='كيرا'; $('btnNameGo').click(); var __sk=document.getElementById('introSkip'); if(__sk) __sk.click();
   var steps=0,levels=0,crisis=[],bankOps=0,minM=0,floorSeen=0,floorFixed=0,forced=0;
   Bank.open(); Bank.close();
   (function(){ var V=window.V11,b=__G.S().bg,miss=0,tot=0; var pool=[].concat(b==='workshop'?window.STORY.levels:(V.ARC[b]||[]),V.EV,(V.BGEV&&V.BGEV[b]||[]),V.ODD,V.CONS[b]||[],Object.keys(V.LATER).map(function(k){return V.LATER[k]}),Object.keys(V.FAILS).map(function(k){return V.FAILS[k]}));
